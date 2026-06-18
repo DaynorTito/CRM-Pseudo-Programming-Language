@@ -1,0 +1,42 @@
+[
+  { "node": "Assign", "name": "x", "expr": { "node": "Num", "value": 4 } },
+  { "node": "Assign", "name": "y", "expr": { "node": "Num", "value": 2 } },
+  { "node": "Assign", "name": "z",
+    "expr": { "node": "BinOp", "op": "*",
+              "left": { "node": "Var", "name": "x" },
+              "right": { "node": "Var", "name": "y" } } },
+  { "node": "Loop", "label": "arena",
+    "cond": { "node": "Compare", "op": ">",
+              "left": { "node": "Var", "name": "z" },
+              "right": { "node": "Num", "value": 0 } },
+    "body": [
+      { "node": "Emote", "expr": { "node": "Var", "name": "z" } },
+      { "node": "If",
+        "cond": { "node": "Compare", "op": "==",
+                  "left": { "node": "Var", "name": "z" },
+                  "right": { "node": "Num", "value": 4 } },
+        "body": [
+          { "node": "Emote",
+            "expr": { "node": "BinOp", "op": "+",
+                      "left": { "node": "Num", "value": 100 },
+                      "right": { "node": "Num", "value": 23 } } }
+        ] },
+      { "node": "Assign", "name": "z",
+        "expr": { "node": "BinOp", "op": "-",
+                  "left": { "node": "Var", "name": "z" },
+                  "right": { "node": "Num", "value": 1 } } }
+    ] }
+]
+
+
+
+Antes (nodo del AST):
+
+json{ "node": "Emote",
+  "expr": { "node": "BinOp", "op": "+",
+            "left":  { "node": "Num", "value": 100 },
+            "right": { "node": "Num", "value": 23 } } }
+
+Después:
+
+json{ "node": "Emote", "expr": { "node": "Num", "value": 123 } }

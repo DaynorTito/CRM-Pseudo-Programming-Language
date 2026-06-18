@@ -1,0 +1,10 @@
+DEPLOY x = 4
+DEPLOY y = 2
+DEPLOY z = x * y
+SIEGE arena
+    EMOTE z
+    PUNISH z == 4
+        EMOTE 100 + 23
+    RETREAT
+    DEPLOY z = z - 1
+RALLY arena z > 0
